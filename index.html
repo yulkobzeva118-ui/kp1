@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Трансформация операционного снабжения (ОЦО)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #020617; color: #f8fafc; }
+        .slide { display: none; min-height: 100vh; padding: 40px; }
+        .slide.active { display: flex; flex-direction: column; justify-content: center; animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .glass { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .accent-border { border-left: 4px solid #10b981; }
+        input[type="range"] { accent-color: #10b981; }
+    </style>
+</head>
+<body>
+
+    <!-- Навигация (скрытая логика) -->
+    <div class="fixed bottom-8 right-8 flex gap-4 z-50">
+        <button onclick="prevSlide()" class="p-3 rounded-full glass hover:bg-slate-700 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <button onclick="nextSlide()" class="p-3 rounded-full bg-emerald-600 hover:bg-emerald-500 transition shadow-lg shadow-emerald-900/20">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+    </div>
+
+    <!-- Slide 1: Intro -->
+    <section class="slide active" id="slide-0">
+        <div class="max-w-5xl mx-auto text-center">
+            <span class="text-emerald-500 font-semibold tracking-widest uppercase text-sm">Операционная эффективность 2024</span>
+            <h1 class="text-6xl font-bold mt-4 mb-6 leading-tight">Снабжение без хаоса:<br><span class="text-emerald-500">модель ОЦО</span> для лидеров</h1>
+            <p class="text-xl text-slate-400 mb-10 max-w-2xl mx-auto">Интерактивный разбор: как превратить договорной отдел, снабжение и оплаты в цифровой конвейер с экономией до 40%.</p>
+            <div class="flex justify-center gap-6">
+                <button onclick="nextSlide()" class="px-8 py-4 bg-emerald-600 rounded-lg font-bold hover:scale-105 transition">Начать погружение</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 2: The Consilium -->
+    <section class="slide" id="slide-1">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold mb-12 text-center">Виртуальный консилиум экспертов</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glass p-8 rounded-2xl accent-border">
+                    <div class="text-emerald-500 mb-4"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+                    <h3 class="text-xl font-bold mb-2">Мнение CFO</h3>
+                    <p class="text-slate-400">главная цель: снижение OPEX. Мы переводим фиксированные косты на персонал в переменную стоимость транзакции. Нет документов - нет затрат.</p>
+                </div>
+                <div class="glass p-8 rounded-2xl accent-border">
+                    <div class="text-blue-500 mb-4"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+                    <h3 class="text-xl font-bold mb-2">Мнение COO</h3>
+                    <p class="text-slate-400">главная цель: Lead Time. Сокращение цикла «договор-поставка-оплата» в 2.5 раза. Снабжение не должно ждать подписи юриста три недели.</p>
+                </div>
+                <div class="glass p-8 rounded-2xl accent-border">
+                    <div class="text-amber-500 mb-4"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+                    <h3 class="text-xl font-bold mb-2">Мнение Контролера</h3>
+                    <p class="text-slate-400">главная цель: налоговая чистота. 100% сверка первички и 3-way match (заказ-приход-счет). Исключаем риск «потерянных» закрывающих документов.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 3: Interactive Diagnostic (The Quiz) -->
+    <section class="slide" id="slide-2">
+        <div class="max-w-4xl mx-auto glass p-10 rounded-3xl">
+            <h2 class="text-3xl font-bold mb-8">Экспресс-диагностика процессов</h2>
+            <div id="quiz-container">
+                <div class="mb-8">
+                    <p class="text-lg mb-4 font-medium">1. Где сейчас фиксируется прохождение документов снабжения?</p>
+                    <div class="grid gap-3">
+                        <button onclick="updateScore(0, 'low')" class="p-4 rounded-xl border border-slate-700 text-left hover:border-emerald-500 transition quiz-btn">В Excel таблицах и почте</button>
+                        <button onclick="updateScore(0, 'mid')" class="p-4 rounded-xl border border-slate-700 text-left hover:border-emerald-500 transition quiz-btn">В ERP системе, но без жестких статусов</button>
+                        <button onclick="updateScore(0, 'high')" class="p-4 rounded-xl border border-slate-700 text-left hover:border-emerald-500 transition quiz-btn">В BPM-системе с контролем SLA</button>
+                    </div>
+                </div>
+            </div>
+            <div id="quiz-result" class="hidden mt-6 p-6 bg-emerald-900/20 border border-emerald-500/30 rounded-xl">
+                <h4 class="font-bold text-emerald-400 mb-2">Ваш статус: <span id="status-text">...</span></h4>
+                <p id="status-desc" class="text-slate-300"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 4: ROI Calculator -->
+    <section class="slide" id="slide-3">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div>
+                <h2 class="text-4xl font-bold mb-6">Калькулятор окупаемости</h2>
+                <p class="text-slate-400 mb-8">рассчитайте, сколько вы теряете на текущей модели обработки документов в договорном отделе и снабжении.</p>
+                
+                <div class="space-y-8">
+                    <div>
+                        <label class="block text-sm font-medium mb-3">Кол-во транзакций в месяц (счета/договоры): <span id="trans-val" class="text-emerald-500 font-bold">2500</span></label>
+                        <input type="range" min="100" max="10000" value="2500" step="100" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer" id="trans-input">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-3">Текущий штат бэк-офиса: <span id="staff-val" class="text-emerald-500 font-bold">12</span> чел.</label>
+                        <input type="range" min="1" max="50" value="12" step="1" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer" id="staff-input">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="glass p-10 rounded-3xl text-center">
+                <div class="mb-6">
+                    <span class="text-slate-400 text-sm uppercase">Потенциальная экономия в год</span>
+                    <div class="text-6xl font-bold text-emerald-500 mt-2" id="savings-total">4.8 млн ₽</div>
+                </div>
+                <div class="grid grid-cols-2 gap-4 text-left">
+                    <div class="p-4 bg-slate-800/50 rounded-xl">
+                        <span class="text-xs text-slate-500 uppercase">Cost per Doc (сейчас)</span>
+                        <div class="text-xl font-bold" id="cpd-now">480 ₽</div>
+                    </div>
+                    <div class="p-4 bg-emerald-900/30 rounded-xl">
+                        <span class="text-xs text-emerald-500 uppercase">Cost per Doc (ОЦО)</span>
+                        <div class="text-xl font-bold">290 ₽</div>
+                    </div>
+                </div>
+                <button onclick="nextSlide()" class="w-full mt-8 py-4 bg-emerald-600 rounded-xl font-bold hover:bg-emerald-500 transition">Получить детальный расчет</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 5: Filters (Ready to work) -->
+    <section class="slide" id="slide-4">
+        <div class="max-w-5xl mx-auto text-center">
+            <h2 class="text-4xl font-bold mb-4">Фильтры «Готовности к работе»</h2>
+            <p class="text-slate-400 mb-12">мы не работаем со всеми. ОЦО эффективен только при определенной зрелости.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+                <div class="p-6 rounded-2xl border border-red-500/20 bg-red-500/5">
+                    <h4 class="text-red-400 font-bold mb-4 flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                        Вам пока рано в ОЦО, если:
+                    </h4>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li>- объем транзакций менее 500 в месяц</li>
+                        <li>- нет единого шаблона договора (каждый раз творчество)</li>
+                        <li>- доля ЭДО с поставщиками менее 10%</li>
+                        <li>- учет ведется в разрозненных файлах Excel</li>
+                    </ul>
+                </div>
+                <div class="p-6 rounded-2xl border border-emerald-500/20 bg-emerald-500/5">
+                    <h4 class="text-emerald-400 font-bold mb-4 flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Вы идеальный кандидат, если:
+                    </h4>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li>- рост бизнеса опережает найм в бэк-офис</li>
+                        <li>- внедрена ERP (1С, SAP) и есть потребность в контроле</li>
+                        <li>- цикл согласования договора превышает 10 дней</li>
+                        <li>- штат бухгалтерии и снабжения раздут «текучкой»</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 6: Roadmap & CTA -->
+    <section class="slide" id="slide-5">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-5xl font-bold mb-8">Ваш путь к ОЦО за 90 дней</h2>
+            <div class="flex flex-col gap-6 mb-12">
+                <div class="flex gap-6 items-start text-left glass p-6 rounded-2xl">
+                    <div class="w-12 h-12 rounded-full bg-emerald-600 flex-shrink-0 flex items-center justify-center font-bold">1</div>
+                    <div>
+                        <h4 class="font-bold text-xl">Аудит и «Сшивка»</h4>
+                        <p class="text-slate-400 text-sm mt-1">разбираем текущие процессы, находим «бутылочные горлышки» и проектируем TO-BE модель.</p>
+                    </div>
+                </div>
+                <div class="flex gap-6 items-start text-left glass p-6 rounded-2xl">
+                    <div class="w-12 h-12 rounded-full bg-slate-700 flex-shrink-0 flex items-center justify-center font-bold">2</div>
+                    <div>
+                        <h4 class="font-bold text-xl">Миграция функций</h4>
+                        <p class="text-slate-400 text-sm mt-1">перенос транзакций в ОЦО, настройка интеграций с вашей ERP, запуск ЭДО.</p>
+                    </div>
+                </div>
+                <div class="flex gap-6 items-start text-left glass p-6 rounded-2xl">
+                    <div class="w-12 h-12 rounded-full bg-slate-700 flex-shrink-0 flex items-center justify-center font-bold">3</div>
+                    <div>
+                        <h4 class="font-bold text-xl">Стабилизация и SLA</h4>
+                        <p class="text-slate-400 text-sm mt-1">выход на целевые показатели скорости и стоимости. Полный контроль качества.</p>
+                    </div>
+                </div>
+            </div>
+            <button class="px-12 py-6 bg-emerald-600 rounded-2xl font-bold text-xl hover:scale-105 transition shadow-2xl shadow-emerald-600/30">Записаться на экспресс-аудит</button>
+            <p class="mt-6 text-slate-500 text-sm">бесплатно для компаний с оборотом от 500 млн ₽</p>
+        </div>
+    </section>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+
+        function showSlide(index) {
+            slides.forEach(s => s.classList.remove('active'));
+            slides[index].classList.add('active');
+            currentSlide = index;
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) showSlide(currentSlide + 1);
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) showSlide(currentSlide - 1);
+        }
+
+        // Калькулятор логика
+        const transInput = document.getElementById('trans-input');
+        const staffInput = document.getElementById('staff-input');
+        const savingsText = document.getElementById('savings-total');
+        const cpdText = document.getElementById('cpd-now');
+
+        function calculate() {
+            const trans = parseInt(transInput.value);
+            const staff = parseInt(staffInput.value);
+            
+            document.getElementById('trans-val').innerText = trans;
+            document.getElementById('staff-val').innerText = staff;
+
+            // Гипотеза: средняя зп сотрудника бэк-офиса с налогами 100к
+            const currentCost = staff * 100000;
+            const cpd = Math.round(currentCost / trans);
+            cpdText.innerText = cpd + ' ₽';
+
+            // Экономия: снижаем cpd до 290 руб (средний по ОЦО)
+            const targetCpd = 290;
+            const monthlySavings = (cpd - targetCpd) * trans;
+            const yearlySavings = monthlySavings * 12;
+
+            if (yearlySavings > 0) {
+                savingsText.innerText = (yearlySavings / 1000000).toFixed(1) + ' млн ₽';
+                savingsText.style.color = '#10b981';
+            } else {
+                savingsText.innerText = '0 ₽';
+                savingsText.style.color = '#ef4444';
+            }
+        }
+
+        transInput.addEventListener('input', calculate);
+        staffInput.addEventListener('input', calculate);
+
+        // Квиз логика
+        function updateScore(qIdx, level) {
+            const resultBox = document.getElementById('quiz-result');
+            const statusText = document.getElementById('status-text');
+            const statusDesc = document.getElementById('status-desc');
+            
+            resultBox.classList.remove('hidden');
+
+            if (level === 'low') {
+                statusText.innerText = 'Хаос (High Risk)';
+                statusText.className = 'font-bold text-red-400';
+                statusDesc.innerText = 'ваши процессы не готовы к ОЦО. Сначала потребуется этап «стабилизации и описания», иначе ОЦО просто автоматизирует беспорядок.';
+            } else if (level === 'mid') {
+                statusText.innerText = 'Зрелость (Warm)';
+                statusText.className = 'font-bold text-amber-400';
+                statusDesc.innerText = 'отличная база. Переход в ОЦО даст мгновенный эффект масштаба и освободит менеджмент от операционки.';
+            } else {
+                statusText.innerText = 'Цифровой лидер (Ready)';
+                statusText.className = 'font-bold text-emerald-400';
+                statusDesc.innerText = 'вам нужно внедрять ОЦО еще «вчера». Основной потенциал здесь — в роботизации (RPA) и снижении стоимости транзакции до минимума.';
+            }
+        }
+
+        // Init
+        calculate();
+    </script>
+</body>
+</html>
